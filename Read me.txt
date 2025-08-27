@@ -1,0 +1,17 @@
+All_HDL_to_run : one folder has all files for design and verification to open it and run all of them in the same project
+-do run_stage1.do (to run stage 1 and verify it against MATLAB results)
+-do run_stage2.do (to run stage 2 and verify it against MATLAB results)
+-do run_stage3.do (to run stage 3 and verify it against MATLAB results)
+-do run_top.do    (to run top module including all stages and verify it against matlab results)
+-do run_class.do  (to run class based verification Enviroment for 8-point FFT SDF Architecture and verify it against matlab results)
+
+
+RTL:
+-stage1 : .sv files for design and testbench and document with snippents from simulation Vs MATLAB to validate results and calculate latency
+-stage2 : .sv files for design and testbench and document with snippents from simulation Vs MATLAB to validate results and calculate latency
+-stage3 : .sv files for design and testbench and document with snippents from simulation Vs MATLAB to validate results and calculate latency
+-top    : .sv files for design and testbench and document with snippents from simulation Vs MATLAB to validate results and calculate latency
+
+Verification : interface , monitor , driver , scoreboard , env , tb_top , transaction package , Coverage Report
+
+MATLAB Modeling : MATLAB files , fft_dif_sdf (core algorithm) , fft_types , (test, test_save_seeds) to get SQNR & Error plots , Instrumentation Report

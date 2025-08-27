@@ -1,0 +1,1933 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_fft8_sdf_top_all/dut/u_s1
+=== Design Unit: work.fft_stage1_sdf
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        29        28         1    96.55%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_fft8_sdf_top_all/dut/u_s1
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File fft_stage1_sdf.sv
+------------------------------------IF Branch------------------------------------
+    75                                      4832     Count coming in to IF
+    75              1                       2351                 bias = (val >= 0) ? (24'sd1 <<< (S-1)) : - (24'sd1 <<< (S-1));
+    75              2                       2481                 bias = (val >= 0) ? (24'sd1 <<< (S-1)) : - (24'sd1 <<< (S-1));
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    109                                     1624     Count coming in to IF
+    109             1                        816             if (phase == 1'b0) begin
+    112             1                        808             end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    118                                     1624     Count coming in to IF
+    118             1                       1610             if (step_en) begin
+                                              14     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    119                                     1610     Count coming in to IF
+    119             1                        810                 if (phase == 1'b0) begin
+    124             1                        800                 end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    126                                      800     Count coming in to IF
+    126             1                        800                     if (in_valid) begin
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    139                                      821     Count coming in to IF
+    139             1                          4             if (rst) begin
+    150             1                        817             end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    155                                      817     Count coming in to IF
+    155             1                          2                 if (in_valid_d && !in_valid) begin
+    158             1                          8                 end else if (tail_active && step_en) begin
+                                             807     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    160                                        8     Count coming in to IF
+    160             1                          2                     if (tail_cnt == 1) begin
+    163             1                          6                     end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    169                                      817     Count coming in to IF
+    169             1                        800                 if (in_valid) begin
+                                              17     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    175                                      817     Count coming in to IF
+    175             1                        808                 if (step_en) begin
+                                               9     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    176                                      808     Count coming in to IF
+    176             1                        202                     if (addr == L-1) begin
+    179             1                        606                     end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    185                                      817     Count coming in to IF
+    185             1                         10                 if (warmup < L) begin
+    188             1                        807                 end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    186                                       10     Count coming in to IF
+    186             1                          8                     if (in_valid) warmup <= warmup + 1'b1;
+                                               2     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    193                                      817     Count coming in to IF
+    193             1                        808                 if (out_valid_nxt) begin
+                                               9     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       8         7         1    87.50%
+
+================================Condition Details================================
+
+Condition Coverage for instance /tb_fft8_sdf_top_all/dut/u_s1 --
+
+  File fft_stage1_sdf.sv
+----------------Focused Condition View-------------------
+Line       75 Item    1  (val >= 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       155 Item    1  (in_valid_d && ~in_valid)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       158 Item    1  (tail_active && step_en)
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  tail_active         Y
+      step_en         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  tail_active_0         -                             
+  Row   2:          1  tail_active_1         step_en                       
+  Row   3:    ***0***  step_en_0             tail_active                   
+  Row   4:          1  step_en_1             tail_active                   
+
+----------------Focused Condition View-------------------
+Line       160 Item    1  (tail_cnt == 1)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       176 Item    1  (addr == (4 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       185 Item    1  (warmup < 4)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_fft8_sdf_top_all/dut/u_s1 --
+
+  File fft_stage1_sdf.sv
+----------------Focused Expression View-----------------
+Line       46 Item    1  (in_valid || tail_active)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      58        58         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_fft8_sdf_top_all/dut/u_s1 --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File fft_stage1_sdf.sv
+    6                                                module fft_stage1_sdf #(
+    7                                                    parameter int N         = 8,
+    8                                                    parameter int IN_W      = 12,  // Q6.6 input
+    9                                                    parameter int OUT_W     = 12,  // Q7.5 output
+    10                                                   parameter int TW_W      = 12,  // Q2.10 twiddles
+    11                                                   parameter int IN_FRAC   = 6,
+    12                                                   parameter int OUT_FRAC  = 5,
+    13                                                   parameter int TW_FRAC   = 10
+    14                                               ) (
+    15                                                   input  logic                     clk,
+    16                                                   input  logic                     rst,        // sync reset
+    17                                                   input  logic                     in_valid,
+    18                                                   input  logic signed [IN_W-1:0]   xr_in,
+    19                                                   input  logic signed [IN_W-1:0]   xi_in,
+    20                                                   output logic                     out_valid,
+    21                                                   output logic signed [OUT_W-1:0]  yr_out,
+    22                                                   output logic signed [OUT_W-1:0]  yi_out
+    23                                               );
+    24                                                   // Stage-1 delay length
+    25                                                   localparam int L = N/2;
+    26                                               
+    27                                                   // W_N^k, k=0..L-1 in Q2.10 for N=8
+    28                                                   localparam logic signed [TW_W-1:0] W1R[0:L-1] = '{
+    29                                                       12'sd1024, 12'sd724,   12'sd0,   -12'sd724
+    30                                                   };
+    31                                                   localparam logic signed [TW_W-1:0] W1I[0:L-1] = '{
+    32                                                       12'sd0,   -12'sd724, -12'sd1024, -12'sd724
+    33                                                   };
+    34                                               
+    35                                                   // Delay memories (store raw inputs during phase0, rotated diffs during phase1)
+    36                                                   logic signed [IN_W-1:0] dly_r[0:L-1], dly_i[0:L-1];
+    37                                               
+    38                                                   // Address and phase toggling every L samples
+    39                                                   logic [$clog2(L)-1:0] addr;
+    40                                                   logic phase; // 0: stream previous diffs, write raw inputs; 1: output sums, write rotated diffs
+    41                                               
+    42                                                   // Tail-drain control: after in_valid falls, emit L diffs without inputs
+    43                                                   logic in_valid_d;
+    44                                                   logic tail_active;
+    45                                                   logic [$clog2(L):0] tail_cnt;
+    46              1                         11         wire  step_en = in_valid || tail_active; // advances addr/phase and output pipeline
+    47                                               
+    48                                                   // Wire up current pair: a from delay, b from input
+    49                                                   logic signed [IN_W-1:0] a_r, a_i, b_r, b_i;
+    50              1                        810         assign a_r = dly_r[addr];
+    51              1                        810         assign a_i = dly_i[addr];
+    52                                                   assign b_r = xr_in;
+    53                                                   assign b_i = xi_in;
+    54                                               
+    55                                                   // Butterfly sum/diff (13b)
+    56                                                   logic signed [IN_W:0] sum_r, sum_i, dif_r, dif_i;
+    57              1                        813         always_comb begin
+    58              1                        813             sum_r = a_r + b_r;  // Q7.6
+    59              1                        813             sum_i = a_i + b_i;
+    60              1                        813             dif_r = a_r - b_r;  // Q7.6
+    61              1                        813             dif_i = a_i - b_i;
+    62                                                   end
+    63                                               
+    64                                                   // Complex multiply (diff * Wk): 13b * 12b -> 24b
+    65                                                   logic signed [23:0] pr_r, pr_i;
+    66              1                        812         always_comb begin
+    67              1                        812             pr_r = dif_r * W1R[addr] - dif_i * W1I[addr];
+    68              1                        812             pr_i = dif_r * W1I[addr] + dif_i * W1R[addr];
+    69                                                   end
+    70                                               
+    71                                                   // Round-to-nearest helper (ties away from zero) for right shift by S bits
+    72                                                   function automatic logic signed [OUT_W-1:0] round_shift12(input logic signed [23:0] val, input int S);
+    73                                                       logic signed [23:0] bias, tmp;
+    74                                                       begin
+    75              1                       4848                 bias = (val >= 0) ? (24'sd1 <<< (S-1)) : - (24'sd1 <<< (S-1));
+    76              1                       4848                 tmp  = (val + bias) >>> S;
+    77              1                       4848                 round_shift12 = tmp[OUT_W-1:0];
+    78                                                       end
+    79                                                   endfunction
+    80                                               
+    81                                                   // Sum path rounder: Q7.6 (13b) -> Q7.5 (12b) via >>1
+    82                                                   function automatic logic signed [OUT_W-1:0] round_sum13_to_q75(input logic signed [IN_W:0] x13);
+    83                                                       logic signed [23:0] ext;
+    84                                                       begin
+    85              1                       1600                 ext = {{(24-(IN_W+1)){x13[IN_W]}}, x13};
+    86              1                       1600                 round_sum13_to_q75 = round_shift12(ext, 1);
+    87                                                       end
+    88                                                   endfunction
+    89                                               
+    90                                                   // Next outputs
+    91                                                   logic signed [OUT_W-1:0] y_r_nxt, y_i_nxt;
+    92                                                   logic out_valid_nxt;
+    93                                               
+    94                                                   // Predeclare temps
+    95                                                   logic signed [OUT_W-1:0] diff_q75_r, diff_q75_i;
+    96                                                   logic signed [IN_W-1:0]  wr_r, wr_i;
+    97                                               
+    98              1                       1624         always_comb begin
+    99                                                       // Defaults
+    100             1                       1624             y_r_nxt        = '0;
+    101             1                       1624             y_i_nxt        = '0;
+    102             1                       1624             out_valid_nxt  = 1'b0;
+    103                                              
+    104                                                      // Compute rotated diff (Q7.5) for potential write
+    105             1                       1624             diff_q75_r = round_shift12(pr_r, 11);
+    106             1                       1624             diff_q75_i = round_shift12(pr_i, 11);
+    107                                              
+    108                                                      // Select write data (only written when in_valid=1)
+    109                                                      if (phase == 1'b0) begin
+    110             1                        816                 wr_r = b_r;               // store raw input (Q6.6)
+    111             1                        816                 wr_i = b_i;
+    112                                                      end else begin
+    113             1                        808                 wr_r = diff_q75_r;        // store rotated diff (Q7.5)
+    114             1                        808                 wr_i = diff_q75_i;
+    115                                                      end
+    116                                              
+    117                                                      // Output selection
+    118                                                      if (step_en) begin
+    119                                                          if (phase == 1'b0) begin
+    120                                                              // Stream previous diffs (valid during normal and tail cycles)
+    121             1                        810                     y_r_nxt       = a_r;
+    122             1                        810                     y_i_nxt       = a_i;
+    123             1                        810                     out_valid_nxt = 1'b1;
+    124                                                          end else begin
+    125                                                              // Output sums only when we have a real input this cycle
+    126                                                              if (in_valid) begin
+    127             1                        800                         y_r_nxt       = round_sum13_to_q75(sum_r);
+    128             1                        800                         y_i_nxt       = round_sum13_to_q75(sum_i);
+    129             1                        800                         out_valid_nxt = 1'b1;
+    130                                                              end
+    131                                                          end
+    132                                                      end
+    133                                                  end
+    134                                              
+    135                                                  // Warmup gate: suppress first L outputs (no valid diffs yet)
+    136                                                  logic [$clog2(L):0] warmup;
+    137                                              
+    138             1                        821         always_ff @(posedge clk) begin
+    139                                                      if (rst) begin
+    140             1                          4                 addr        <= '0;
+    141             1                          4                 phase       <= 1'b0;
+    142             1                          4                 warmup      <= '0;
+    143             1                          4                 yr_out      <= '0;
+    144             1                          4                 yi_out      <= '0;
+    145             1                          4                 out_valid   <= 1'b0;
+    146             1                          4                 in_valid_d  <= 1'b0;
+    147             1                          4                 tail_active <= 1'b0;
+    148             1                          4                 tail_cnt    <= '0;
+    149                                                          // dly_* left X-free by synthesis tools; clear if desired.
+    150                                                      end else begin
+    151                                                          // Track in_valid edge
+    152             1                        817                 in_valid_d <= in_valid;
+    153                                              
+    154                                                          // Start tail when in_valid falls (drain L diffs gathered in phase1)
+    155                                                          if (in_valid_d && !in_valid) begin
+    156             1                          2                     tail_active <= 1'b1;
+    157             1                          2                     tail_cnt    <= L[$clog2(L):0];
+    158                                                          end else if (tail_active && step_en) begin
+    159                                                              // Count down each tail step (phase==0 outputs)
+    160                                                              if (tail_cnt == 1) begin
+    161             1                          2                         tail_active <= 1'b0;
+    162             1                          2                         tail_cnt    <= '0;
+    163                                                              end else begin
+    164             1                          6                         tail_cnt <= tail_cnt - 1'b1;
+    165                                                              end
+    166                                                          end
+    167                                              
+    168                                                          // Write current slot only on real input
+    169                                                          if (in_valid) begin
+    170             1                        800                     dly_r[addr] <= wr_r;
+    171             1                        800                     dly_i[addr] <= wr_i;
+    172                                                          end
+    173                                              
+    174                                                          // Advance address/phase on input or tail step
+    175                                                          if (step_en) begin
+    176                                                              if (addr == L-1) begin
+    177             1                        202                         addr  <= '0;
+    178             1                        202                         phase <= ~phase;
+    179                                                              end else begin
+    180             1                        606                         addr  <= addr + 1'b1;
+    181                                                              end
+    182                                                          end
+    183                                              
+    184                                                          // Valid gating (initial warmup only counts real inputs)
+    185                                                          if (warmup < L) begin
+    186             1                          8                     if (in_valid) warmup <= warmup + 1'b1;
+    187             1                         10                     out_valid <= 1'b0;
+    188                                                          end else begin
+    189             1                        807                     out_valid <= out_valid_nxt;
+    190                                                          end
+    191                                              
+    192                                                          // Register outputs when producing a valid item
+    193                                                          if (out_valid_nxt) begin
+    194             1                        808                     yr_out <= y_r_nxt;
+    195             1                        808                     yi_out <= y_i_nxt;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        570       562         8    98.59%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_fft8_sdf_top_all/dut/u_s1 --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                         pr_i[0-1]           0           0        0.00 
+                                         pr_r[0-1]           0           0        0.00 
+
+Total Node Count     =        285 
+Toggled Node Count   =        281 
+Untoggled Node Count =          4 
+
+Toggle Coverage      =      98.59% (562 of 570 bins)
+
+=================================================================================
+=== Instance: /tb_fft8_sdf_top_all/dut/u_s2
+=== Design Unit: work.fft_stage2_sdf
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        42        37         5    88.09%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_fft8_sdf_top_all/dut/u_s2
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File fft_stage2_sdf.sv
+------------------------------------IF Branch------------------------------------
+    81                                      3258     Count coming in to IF
+    81              1                       1611                 bias = (val >= 0) ? (24'sd1 <<< (S-1)) : - (24'sd1 <<< (S-1));
+    81              2                       1647                 bias = (val >= 0) ? (24'sd1 <<< (S-1)) : - (24'sd1 <<< (S-1));
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    92                                      1600     Count coming in to IF
+    92              1                    ***0***                 if (ext > OUT_MAX_24)       return OUT_MAX;
+    93              1                    ***0***                 else if (ext < OUT_MIN_24)  return OUT_MIN;
+    94              1                       1600                 else                        return ext[OUT_W-1:0];
+Branch totals: 1 hit of 3 branches = 33.33%
+
+------------------------------------IF Branch------------------------------------
+    119                                     1633     Count coming in to IF
+    119             1                        828             if (phase == 1'b0) begin
+    122             1                        805             end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    128                                     1633     Count coming in to IF
+    128             1                       1606             if (step_en) begin
+                                              27     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    129                                     1606     Count coming in to IF
+    129             1                        806                 if (phase == 1'b0) begin
+    134             1                        800                 end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    136                                      800     Count coming in to IF
+    136             1                        800                     if (in_valid) begin
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    151                                      823     Count coming in to IF
+    151             1                          4             if (rst) begin
+    166             1                        819             end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    171                                      819     Count coming in to IF
+    171             1                         11                 if (warmup < L) begin
+                                             808     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    172                                       11     Count coming in to IF
+    172             1                          4                     if (in_valid) warmup <= warmup + 1'b1;
+                                               7     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    177                                      819     Count coming in to IF
+    177             1                        400                 if (in_valid && phase == 1'b1) begin
+                                             419     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    178                                      400     Count coming in to IF
+    178             1                        400                     if (pend_diffs != L[$clog2(L+1)-1:0]) pend_diffs <= pend_diffs + 1'b1;
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    181                                      819     Count coming in to IF
+    181             1                        400                 if (phase == 1'b0 && out_valid_nxt && (pend_diffs != '0)) begin
+                                             419     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    186                                      819     Count coming in to IF
+    186             1                          4                 if (in_valid_d && !in_valid) begin
+    189             1                          8                 end else if (tail_active && step_en) begin
+                                             807     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    191                                        8     Count coming in to IF
+    191             1                          8                     if (phase == 1'b0 && out_valid_nxt) begin
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    192                                        8     Count coming in to IF
+    192             1                          4                         if (tail_cnt == 1) begin
+    195             1                          4                         end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    202                                      819     Count coming in to IF
+    202             1                        800                 if (in_valid) begin
+                                              19     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    208                                      819     Count coming in to IF
+    208             1                        804                 if (step_en) begin
+                                              15     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    209                                      804     Count coming in to IF
+    209             1                        402                     if (addr == L-1) begin
+    212             1                        402                     end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    218                                      819     Count coming in to IF
+    218             1                         11                 if (warmup < L) begin
+    220             1                        808                 end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    225                                      819     Count coming in to IF
+    225             1                        804                 if (out_valid_nxt) begin
+                                              15     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      18        12         6    66.66%
+
+================================Condition Details================================
+
+Condition Coverage for instance /tb_fft8_sdf_top_all/dut/u_s2 --
+
+  File fft_stage2_sdf.sv
+----------------Focused Condition View-------------------
+Line       81 Item    1  (val >= 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       92 Item    1  (ext > 2047)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+    Input Term   Covered  Reason for no coverage   Hint
+   -----------  --------  -----------------------  --------------
+  (ext > 2047)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (ext > 2047)_0        -                             
+  Row   2:    ***0***  (ext > 2047)_1        -                             
+
+----------------Focused Condition View-------------------
+Line       93 Item    1  (ext < -2048)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (ext < -2048)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (ext < -2048)_0       -                             
+  Row   2:    ***0***  (ext < -2048)_1       -                             
+
+----------------Focused Condition View-------------------
+Line       171 Item    1  (warmup < 2)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       177 Item    1  (in_valid && phase)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       178 Item    1  (pend_diffs != 2)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+         Input Term   Covered  Reason for no coverage   Hint
+        -----------  --------  -----------------------  --------------
+  (pend_diffs != 2)         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (pend_diffs != 2)_0   -                             
+  Row   2:          1  (pend_diffs != 2)_1   -                             
+
+----------------Focused Condition View-------------------
+Line       181 Item    1  ((~phase && out_valid_nxt) && (pend_diffs != 1'b0))
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       186 Item    1  (in_valid_d && ~in_valid)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       189 Item    1  (tail_active && step_en)
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  tail_active         Y
+      step_en         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  tail_active_0         -                             
+  Row   2:          1  tail_active_1         step_en                       
+  Row   3:    ***0***  step_en_0             tail_active                   
+  Row   4:          1  step_en_1             tail_active                   
+
+----------------Focused Condition View-------------------
+Line       191 Item    1  (~phase && out_valid_nxt)
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+          phase         N  '_1' not hit             Hit '_1'
+  out_valid_nxt         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  phase_0               out_valid_nxt                 
+  Row   2:    ***0***  phase_1               -                             
+  Row   3:    ***0***  out_valid_nxt_0       ~phase                        
+  Row   4:          1  out_valid_nxt_1       ~phase                        
+
+----------------Focused Condition View-------------------
+Line       192 Item    1  (tail_cnt == 1)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       218 Item    1  (warmup < 2)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      3         2         1    66.66%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_fft8_sdf_top_all/dut/u_s2 --
+
+  File fft_stage2_sdf.sv
+----------------Focused Expression View-----------------
+Line       51 Item    1  (in_valid || tail_active)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       187 Item    1  (pend_diffs != 1'b0)
+Expression totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (pend_diffs != 1'b0)         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:    ***0***  (pend_diffs != 1'b0)_0  -                             
+  Row   2:          1  (pend_diffs != 1'b0)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      67        65         2    97.01%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_fft8_sdf_top_all/dut/u_s2 --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File fft_stage2_sdf.sv
+    8                                                module fft_stage2_sdf #(
+    9                                                    parameter int N         = 8,
+    10                                                   parameter int IN_W      = 12,  // Q7.5 input
+    11                                                   parameter int OUT_W     = 12,  // Q7.5 output
+    12                                                   parameter int TW_W      = 12,  // Q2.10 twiddles
+    13                                                   parameter int IN_FRAC   = 5,
+    14                                                   parameter int OUT_FRAC  = 5,
+    15                                                   parameter int TW_FRAC   = 10
+    16                                               ) (
+    17                                                   input  logic                     clk,
+    18                                                   input  logic                     rst,        // sync reset
+    19                                                   input  logic                     in_valid,
+    20                                                   input  logic signed [IN_W-1:0]   xr_in,
+    21                                                   input  logic signed [IN_W-1:0]   xi_in,
+    22                                                   output logic                     out_valid,
+    23                                                   output logic signed [OUT_W-1:0]  yr_out,
+    24                                                   output logic signed [OUT_W-1:0]  yi_out
+    25                                               );
+    26                                                   // Stage-2 delay length for N=8
+    27                                                   localparam int L = N/4; // 2
+    28                                               
+    29                                                   // W_N^k for stage 2 (k=0..L-1), N=8 -> [1, -j] in Q2.10
+    30                                                   localparam logic signed [TW_W-1:0] W2R[0:L-1] = '{ 12'sd1024,  12'sd0     };
+    31                                                   localparam logic signed [TW_W-1:0] W2I[0:L-1] = '{ 12'sd0,    -12'sd1024  };
+    32                                               
+    33                                                   // Saturation limits for OUT_W (Q7.5)
+    34                                                   localparam logic signed [OUT_W-1:0] OUT_MAX = {1'b0, {(OUT_W-1){1'b1}}}; // +2^(W-1)-1
+    35                                                   localparam logic signed [OUT_W-1:0] OUT_MIN = {1'b1, {(OUT_W-1){1'b0}}}; // -2^(W-1)
+    36                                                   localparam logic signed [23:0] OUT_MAX_24 = {{(24-OUT_W){1'b0}}, OUT_MAX};
+    37                                                   localparam logic signed [23:0] OUT_MIN_24 = {{(24-OUT_W){1'b1}}, OUT_MIN};
+    38                                               
+    39                                                   // Delay memories (store raw inputs during phase0, rotated diffs during phase1)
+    40                                                   logic signed [IN_W-1:0] dly_r[0:L-1], dly_i[0:L-1];
+    41                                               
+    42                                                   // Address and phase toggling every L samples
+    43                                                   logic [$clog2(L)-1:0] addr;
+    44                                                   logic phase; // 0: stream previous diffs, write raw inputs; 1: output sums, write rotated diffs
+    45                                               
+    46                                                   // Tail-drain control (robust): track how many diffs are pending to be streamed
+    47                                                   logic in_valid_d;
+    48                                                   logic tail_active;
+    49                                                   logic [$clog2(L+1)-1:0] pend_diffs; // 0..L
+    50                                                   logic [$clog2(L+1)-1:0] tail_cnt;
+    51              1                         19         wire  step_en = in_valid || tail_active; // advances addr/phase and output pipeline
+    52                                               
+    53                                                   // Current pair: a from delay, b from input
+    54                                                   logic signed [IN_W-1:0] a_r, a_i, b_r, b_i;
+    55              1                        807         assign a_r = dly_r[addr];
+    56              1                        807         assign a_i = dly_i[addr];
+    57                                                   assign b_r = xr_in;
+    58                                                   assign b_i = xi_in;
+    59                                               
+    60                                                   // Butterfly sum/diff (widened by 1 bit, keep same frac bits)
+    61                                                   logic signed [IN_W:0] sum_r, sum_i, dif_r, dif_i;
+    62              1                        816         always_comb begin
+    63              1                        816             sum_r = a_r + b_r;  // widen
+    64              1                        816             sum_i = a_i + b_i;
+    65              1                        816             dif_r = a_r - b_r;  // widen
+    66              1                        816             dif_i = a_i - b_i;
+    67                                                   end
+    68                                               
+    69                                                   // Complex multiply (diff * Wk): 13b * 12b -> 24b
+    70                                                   logic signed [23:0] pr_r, pr_i;
+    71              1                        816         always_comb begin
+    72              1                        816             pr_r = dif_r * W2R[addr] - dif_i * W2I[addr];
+    73              1                        816             pr_i = dif_r * W2I[addr] + dif_i * W2R[addr];
+    74                                                   end
+    75                                               
+    76                                                   // Round-to-nearest helper (ties away from zero) for right shift by S bits (S>0)
+    77                                                   function automatic logic signed [OUT_W-1:0] round_shift12(input logic signed [23:0] val, input int S);
+    78                                                       logic signed [23:0] bias, tmp;
+    79                                                       begin
+    80                                                           // S must be > 0 for rounding; caller ensures that.
+    81              1                       3266                 bias = (val >= 0) ? (24'sd1 <<< (S-1)) : - (24'sd1 <<< (S-1));
+    82              1                       3266                 tmp  = (val + bias) >>> S;
+    83              1                       3266                 return tmp[OUT_W-1:0];
+    84                                                       end
+    85                                                   endfunction
+    86                                               
+    87                                                   // Sum path quantizer: 13b (same frac) -> Q7.5 without shift, with saturation
+    88                                                   function automatic logic signed [OUT_W-1:0] quant_sum13_to_q75(input logic signed [IN_W:0] x13);
+    89                                                       logic signed [23:0] ext;
+    90                                                       begin
+    91              1                       1600                 ext = {{(24-(IN_W+1)){x13[IN_W]}}, x13}; // sign-extend to 24b
+    92              1                    ***0***                 if (ext > OUT_MAX_24)       return OUT_MAX;
+    93              1                    ***0***                 else if (ext < OUT_MIN_24)  return OUT_MIN;
+    94              1                       1600                 else                        return ext[OUT_W-1:0];
+    95                                                       end
+    96                                                   endfunction
+    97                                               
+    98                                                   // Next outputs
+    99                                                   logic signed [OUT_W-1:0] y_r_nxt, y_i_nxt;
+    100                                                  logic out_valid_nxt;
+    101                                              
+    102                                                  // Rotated diff rounded to Q7.5 (>>10)
+    103                                                  logic signed [OUT_W-1:0] diff_q75_r, diff_q75_i;
+    104                                              
+    105                                                  // Writeback mux data (registered when in_valid)
+    106                                                  logic signed [IN_W-1:0]  wr_r, wr_i;
+    107                                              
+    108             1                       1633         always_comb begin
+    109                                                      // Defaults
+    110             1                       1633             y_r_nxt        = '0;
+    111             1                       1633             y_i_nxt        = '0;
+    112             1                       1633             out_valid_nxt  = 1'b0;
+    113                                              
+    114                                                      // Compute rotated diff (Q7.5)
+    115             1                       1633             diff_q75_r = round_shift12(pr_r, IN_FRAC + TW_FRAC - OUT_FRAC); // 10
+    116             1                       1633             diff_q75_i = round_shift12(pr_i, IN_FRAC + TW_FRAC - OUT_FRAC); // 10
+    117                                              
+    118                                                      // Select write data (only written when in_valid=1)
+    119                                                      if (phase == 1'b0) begin
+    120             1                        828                 wr_r = b_r;               // store raw input (Q7.5)
+    121             1                        828                 wr_i = b_i;
+    122                                                      end else begin
+    123             1                        805                 wr_r = diff_q75_r;        // store rotated diff (Q7.5)
+    124             1                        805                 wr_i = diff_q75_i;
+    125                                                      end
+    126                                              
+    127                                                      // Output selection
+    128                                                      if (step_en) begin
+    129                                                          if (phase == 1'b0) begin
+    130                                                              // Stream previous diffs (valid during normal and tail cycles)
+    131             1                        806                     y_r_nxt       = a_r;
+    132             1                        806                     y_i_nxt       = a_i;
+    133             1                        806                     out_valid_nxt = 1'b1;
+    134                                                          end else begin
+    135                                                              // Output sums only when we have a real input this cycle
+    136                                                              if (in_valid) begin
+    137             1                        800                         y_r_nxt       = quant_sum13_to_q75(sum_r);
+    138             1                        800                         y_i_nxt       = quant_sum13_to_q75(sum_i);
+    139             1                        800                         out_valid_nxt = 1'b1;
+    140                                                              end
+    141                                                          end
+    142                                                      end
+    143                                                  end
+    144                                              
+    145                                                  // Warmup gate: suppress first L outputs (no valid diffs yet)
+    146                                                  logic [$clog2(L):0] warmup;
+    147                                              
+    148                                                  // Sequential
+    149                                                  int i;
+    150             1                        823         always_ff @(posedge clk) begin
+    151                                                      if (rst) begin
+    152             1                          4                 addr        <= '0;
+    153             1                          4                 phase       <= 1'b0;
+    154             1                          4                 warmup      <= '0;
+    155             1                          4                 yr_out      <= '0;
+    156             1                          4                 yi_out      <= '0;
+    157             1                          4                 out_valid   <= 1'b0;
+    158             1                          4                 in_valid_d  <= 1'b0;
+    159             1                          4                 tail_active <= 1'b0;
+    160             1                          4                 tail_cnt    <= '0;
+    161             1                          4                 pend_diffs  <= '0;
+    162             1                          4                 for (i = 0; i < L; i++) begin
+    162             2                          8     
+    163             1                          8                     dly_r[i] <= '0;
+    164             1                          8                     dly_i[i] <= '0;
+    165                                                          end
+    166                                                      end else begin
+    167                                                          // Track in_valid edge
+    168             1                        819                 in_valid_d <= in_valid;
+    169                                              
+    170                                                          // Warmup counts only real inputs
+    171                                                          if (warmup < L) begin
+    172             1                          4                     if (in_valid) warmup <= warmup + 1'b1;
+    173                                                          end
+    174                                              
+    175                                                          // Pending diffs bookkeeping:
+    176                                                          // - When generating a diff (phase1 with input), one enters the buffer
+    177                                                          if (in_valid && phase == 1'b1) begin
+    178             1                        400                     if (pend_diffs != L[$clog2(L+1)-1:0]) pend_diffs <= pend_diffs + 1'b1;
+    179                                                          end
+    180                                                          // - When emitting a diff (phase0 and out_valid_nxt), one leaves the buffer
+    181                                                          if (phase == 1'b0 && out_valid_nxt && (pend_diffs != '0)) begin
+    182             1                        400                     pend_diffs <= pend_diffs - 1'b1;
+    183                                                          end
+    184                                              
+    185                                                          // Start tail when in_valid falls: drain exactly the pending diffs
+    186                                                          if (in_valid_d && !in_valid) begin
+    187             1                          4                     tail_active <= (pend_diffs != '0);
+    188             1                          4                     tail_cnt    <= pend_diffs;
+    189                                                          end else if (tail_active && step_en) begin
+    190                                                              // Decrement tail counter only when a diff is actually emitted
+    191                                                              if (phase == 1'b0 && out_valid_nxt) begin
+    192                                                                  if (tail_cnt == 1) begin
+    193             1                          4                             tail_active <= 1'b0;
+    194             1                          4                             tail_cnt    <= '0;
+    195                                                                  end else begin
+    196             1                          4                             tail_cnt <= tail_cnt - 1'b1;
+    197                                                                  end
+    198                                                              end
+    199                                                          end
+    200                                              
+    201                                                          // Write current slot only on real input
+    202                                                          if (in_valid) begin
+    203             1                        800                     dly_r[addr] <= wr_r;
+    204             1                        800                     dly_i[addr] <= wr_i;
+    205                                                          end
+    206                                              
+    207                                                          // Advance address/phase on input or tail step
+    208                                                          if (step_en) begin
+    209                                                              if (addr == L-1) begin
+    210             1                        402                         addr  <= '0;
+    211             1                        402                         phase <= ~phase;
+    212                                                              end else begin
+    213             1                        402                         addr  <= addr + 1'b1;
+    214                                                              end
+    215                                                          end
+    216                                              
+    217                                                          // Valid gating (initial warmup only counts real inputs)
+    218                                                          if (warmup < L) begin
+    219             1                         11                     out_valid <= 1'b0;
+    220                                                          end else begin
+    221             1                        808                     out_valid <= out_valid_nxt;
+    222                                                          end
+    223                                              
+    224                                                          // Register outputs when producing a valid item
+    225                                                          if (out_valid_nxt) begin
+    226             1                        804                     yr_out <= y_r_nxt;
+    227             1                        804                     yi_out <= y_i_nxt;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        632       529       103    83.70%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_fft8_sdf_top_all/dut/u_s2 --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                              i[0]           0           0        0.00 
+                                              i[1]           0           1       50.00 
+                                           i[2-31]           0           0        0.00 
+                                         pr_i[0-9]           0           0        0.00 
+                                         pr_r[0-9]           0           0        0.00 
+
+Total Node Count     =        316 
+Toggled Node Count   =        264 
+Untoggled Node Count =         52 
+
+Toggle Coverage      =      83.70% (529 of 632 bins)
+
+=================================================================================
+=== Instance: /tb_fft8_sdf_top_all/dut/u_s3
+=== Design Unit: work.fft_stage3_sdf
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        46        38         8    82.60%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_fft8_sdf_top_all/dut/u_s3
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File fft_stage3_sdf.sv
+------------------------------------IF Branch------------------------------------
+    87                                      3242     Count coming in to IF
+    87              1                    ***0***                 if (S == 0) begin
+    89              1                       3242                 end else begin
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    90                                      3238     Count coming in to IF
+    90              1                       1651                     bias = (val >= 0) ? (24'sd1 <<< (S-1)) : - (24'sd1 <<< (S-1));
+    90              2                       1587                     bias = (val >= 0) ? (24'sd1 <<< (S-1)) : - (24'sd1 <<< (S-1));
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    103                                     1600     Count coming in to IF
+    103             1                        770                 shf = (ext >= 0) ? (ext + 24'sd1) >>> 1 : (ext - 24'sd1) >>> 1;
+    103             2                        830                 shf = (ext >= 0) ? (ext + 24'sd1) >>> 1 : (ext - 24'sd1) >>> 1;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    104                                     1600     Count coming in to IF
+    104             1                    ***0***                 if (shf > OUT_MAX_24)       return OUT_MAX;
+    105             1                    ***0***                 else if (shf < OUT_MIN_24)  return OUT_MIN;
+    106             1                       1600                 else                        return shf[OUT_W-1:0];
+Branch totals: 1 hit of 3 branches = 33.33%
+
+------------------------------------IF Branch------------------------------------
+    131                                     1621     Count coming in to IF
+    131             1                        818             if (phase == 1'b0) begin
+    135             1                        803             end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    142                                     1621     Count coming in to IF
+    142             1                       1602             if (step_en) begin
+                                              19     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    143                                     1602     Count coming in to IF
+    143             1                        802                 if (phase == 1'b0) begin
+    148             1                        800                 end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    150                                      800     Count coming in to IF
+    150             1                        800                     if (in_valid) begin
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    165                                      817     Count coming in to IF
+    165             1                          4             if (rst) begin
+    180             1                        813             end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    185                                      813     Count coming in to IF
+    185             1                          4                 if (warmup < L) begin
+                                             809     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    186                                        4     Count coming in to IF
+    186             1                          2                     if (in_valid) warmup <= warmup + 1'b1;
+                                               2     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    191                                      813     Count coming in to IF
+    191             1                        400                 if (in_valid && phase == 1'b1) begin
+                                             413     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    192                                      400     Count coming in to IF
+    192             1                        400                     if (pend_diffs != L[$clog2(L+1)-1:0]) pend_diffs <= pend_diffs + 1'b1;
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    195                                      813     Count coming in to IF
+    195             1                        400                 if (phase == 1'b0 && out_valid_nxt && (pend_diffs != '0)) begin
+                                             413     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    200                                      813     Count coming in to IF
+    200             1                          6                 if (in_valid_d && !in_valid) begin
+    203             1                          6                 end else if (tail_active && step_en) begin
+                                             801     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    205                                        6     Count coming in to IF
+    205             1                          6                     if (phase == 1'b0 && out_valid_nxt) begin
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    206                                        6     Count coming in to IF
+    206             1                          6                         if (tail_cnt == 1) begin
+    209             1                    ***0***                         end else begin
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    216                                      813     Count coming in to IF
+    216             1                        800                 if (in_valid) begin
+                                              13     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    222                                      813     Count coming in to IF
+    222             1                        802                 if (step_en) begin
+                                              11     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    223                                      802     Count coming in to IF
+    223             1                        802                     if (addr == L-1) begin
+    226             1                    ***0***                     end else begin
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    232                                      813     Count coming in to IF
+    232             1                          4                 if (warmup < L) begin
+    234             1                        809                 end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    239                                      813     Count coming in to IF
+    239             1                        802                 if (out_valid_nxt) begin
+                                              11     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      18        12         6    66.66%
+
+================================Condition Details================================
+
+Condition Coverage for instance /tb_fft8_sdf_top_all/dut/u_s3 --
+
+  File fft_stage3_sdf.sv
+----------------Focused Condition View-------------------
+Line       87 Item    1  (S == 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+    (S == 0)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (S == 0)_0            -                             
+  Row   2:    ***0***  (S == 0)_1            -                             
+
+----------------Focused Condition View-------------------
+Line       90 Item    1  (val >= 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       103 Item    1  (ext >= 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       104 Item    1  (shf > 2047)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+    Input Term   Covered  Reason for no coverage   Hint
+   -----------  --------  -----------------------  --------------
+  (shf > 2047)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (shf > 2047)_0        -                             
+  Row   2:    ***0***  (shf > 2047)_1        -                             
+
+----------------Focused Condition View-------------------
+Line       105 Item    1  (shf < -2048)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (shf < -2048)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (shf < -2048)_0       -                             
+  Row   2:    ***0***  (shf < -2048)_1       -                             
+
+----------------Focused Condition View-------------------
+Line       185 Item    1  (warmup < 1'b1)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       191 Item    1  (in_valid && phase)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       195 Item    1  ((~phase && out_valid_nxt) && pend_diffs)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       200 Item    1  (in_valid_d && ~in_valid)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       203 Item    1  (tail_active && step_en)
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  tail_active         Y
+      step_en         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  tail_active_0         -                             
+  Row   2:          1  tail_active_1         step_en                       
+  Row   3:    ***0***  step_en_0             tail_active                   
+  Row   4:          1  step_en_1             tail_active                   
+
+----------------Focused Condition View-------------------
+Line       205 Item    1  (~phase && out_valid_nxt)
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+          phase         N  '_1' not hit             Hit '_1'
+  out_valid_nxt         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  phase_0               out_valid_nxt                 
+  Row   2:    ***0***  phase_1               -                             
+  Row   3:    ***0***  out_valid_nxt_0       ~phase                        
+  Row   4:          1  out_valid_nxt_1       ~phase                        
+
+----------------Focused Condition View-------------------
+Line       232 Item    1  (warmup < 1'b1)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_fft8_sdf_top_all/dut/u_s3 --
+
+  File fft_stage3_sdf.sv
+----------------Focused Expression View-----------------
+Line       52 Item    1  (in_valid || tail_active)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      71        66         5    92.95%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_fft8_sdf_top_all/dut/u_s3 --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File fft_stage3_sdf.sv
+    8                                                module fft_stage3_sdf #(
+    9                                                    parameter int N         = 8,
+    10                                                   parameter int IN_W      = 12,  // Q7.5 input
+    11                                                   parameter int OUT_W     = 12,  // Q8.4 output
+    12                                                   parameter int TW_W      = 12,  // Q12.0 twiddles (trivial)
+    13                                                   parameter int IN_FRAC   = 5,
+    14                                                   parameter int OUT_FRAC  = 4,
+    15                                                   parameter int TW_FRAC   = 0
+    16                                               ) (
+    17                                                   input  logic                     clk,
+    18                                                   input  logic                     rst,        // sync reset
+    19                                                   input  logic                     in_valid,
+    20                                                   input  logic signed [IN_W-1:0]   xr_in,
+    21                                                   input  logic signed [IN_W-1:0]   xi_in,
+    22                                                   output logic                     out_valid,
+    23                                                   output logic signed [OUT_W-1:0]  yr_out,
+    24                                                   output logic signed [OUT_W-1:0]  yi_out
+    25                                               );
+    26                                                   // Stage-3 delay length for N=8
+    27                                                   localparam int L = N/8; // 1
+    28                                                   localparam int ADDR_W = 1; // avoid zero-width
+    29                                               
+    30                                                   // W3^k in Q12.0 (only k=0 used for L=1): 1 + j*0
+    31                                                   localparam logic signed [TW_W-1:0] W3R[0:L-1] = '{ 12'sd1 };
+    32                                                   localparam logic signed [TW_W-1:0] W3I[0:L-1] = '{ 12'sd0 };
+    33                                               
+    34                                                   // Saturation limits for OUT_W (Q8.4)
+    35                                                   localparam logic signed [OUT_W-1:0] OUT_MAX = {1'b0, {(OUT_W-1){1'b1}}}; // +2^(W-1)-1
+    36                                                   localparam logic signed [OUT_W-1:0] OUT_MIN = {1'b1, {(OUT_W-1){1'b0}}}; // -2^(W-1)
+    37                                                   localparam logic signed [23:0] OUT_MAX_24 = {{(24-OUT_W){1'b0}}, OUT_MAX};
+    38                                                   localparam logic signed [23:0] OUT_MIN_24 = {{(24-OUT_W){1'b1}}, OUT_MIN};
+    39                                               
+    40                                                   // Delay memories (store raw inputs during phase0 as Q7.5, rotated diffs during phase1 as Q8.4)
+    41                                                   logic signed [OUT_W-1:0] dly_r[0:L-1], dly_i[0:L-1];
+    42                                               
+    43                                                   // Address and phase toggling every L samples
+    44                                                   logic [ADDR_W-1:0] addr;
+    45                                                   logic phase; // 0: stream previous diffs, write raw inputs; 1: output sums, write rotated diffs
+    46                                               
+    47                                                   // Tail-drain control: track diffs pending to be streamed
+    48                                                   logic in_valid_d;
+    49                                                   logic tail_active;
+    50                                                   logic [$clog2(L+1)-1:0] pend_diffs; // 0..L
+    51                                                   logic [$clog2(L+1)-1:0] tail_cnt;
+    52              1                         27         wire  step_en = in_valid || tail_active; // advances addr/phase and output pipeline
+    53                                               
+    54                                                   // Current pair: a from delay, b from input
+    55                                                   logic signed [OUT_W-1:0] a_mem_r, a_mem_i;
+    56                                                   logic signed [IN_W-1:0]  b_r, b_i;
+    57              1                        801         assign a_mem_r = dly_r[addr];
+    58              1                        803         assign a_mem_i = dly_i[addr];
+    59                                                   assign b_r     = xr_in;
+    60                                                   assign b_i     = xi_in;
+    61                                               
+    62                                                   // Interpret memory as Q7.5 only during phase1 math (when it holds raw inputs)
+    63                                                   logic signed [IN_W-1:0] a_r_q75, a_i_q75;
+    64              1                        801         assign a_r_q75 = a_mem_r[IN_W-1:0];
+    65              1                        803         assign a_i_q75 = a_mem_i[IN_W-1:0];
+    66                                               
+    67                                                   // Butterfly sum/diff (widened by 1 bit, keep same frac on math side)
+    68                                                   logic signed [IN_W:0] sum_r, sum_i, dif_r, dif_i;
+    69              1                        809         always_comb begin
+    70              1                        809             sum_r = a_r_q75 + b_r; // used only in phase1
+    71              1                        809             sum_i = a_i_q75 + b_i;
+    72              1                        809             dif_r = a_r_q75 - b_r; // used only in phase1
+    73              1                        809             dif_i = a_i_q75 - b_i;
+    74                                                   end
+    75                                               
+    76                                                   // Complex multiply (diff * Wk): 13b * 12b -> 24b
+    77                                                   logic signed [23:0] pr_r, pr_i;
+    78              1                        809         always_comb begin
+    79              1                        809             pr_r = dif_r * W3R[addr] - dif_i * W3I[addr]; // with L=1: pr_r = dif_r
+    80              1                        809             pr_i = dif_r * W3I[addr] + dif_i * W3R[addr]; // with L=1: pr_i = dif_i
+    81                                                   end
+    82                                               
+    83                                                   // Round-to-nearest (ties away) helper for right shift by S (S>=0)
+    84                                                   function automatic logic signed [OUT_W-1:0] round_shift24(input logic signed [23:0] val, input int S);
+    85                                                       logic signed [23:0] bias, tmp;
+    86                                                       begin
+    87                                                           if (S == 0) begin
+    88              1                    ***0***                     return val[OUT_W-1:0];
+    89                                                           end else begin
+    90              1                       3242                     bias = (val >= 0) ? (24'sd1 <<< (S-1)) : - (24'sd1 <<< (S-1));
+    91              1                       3242                     tmp  = (val + bias) >>> S;
+    92              1                       3242                     return tmp[OUT_W-1:0];
+    93                                                           end
+    94                                                       end
+    95                                                   endfunction
+    96                                               
+    97                                                   // Sum path quantizer: 13b (Q7.5) -> Q8.4 via >>1, with saturation
+    98                                                   function automatic logic signed [OUT_W-1:0] quant_sum13_to_q84(input logic signed [IN_W:0] x13);
+    99                                                       logic signed [23:0] ext, shf;
+    100                                                      begin
+    101             1                       1600                 ext = {{(24-(IN_W+1)){x13[IN_W]}}, x13}; // sign-extend to 24b
+    102                                                          // shift by (IN_FRAC - OUT_FRAC) = 1 with rounding
+    103             1                       1600                 shf = (ext >= 0) ? (ext + 24'sd1) >>> 1 : (ext - 24'sd1) >>> 1;
+    104             1                    ***0***                 if (shf > OUT_MAX_24)       return OUT_MAX;
+    105             1                    ***0***                 else if (shf < OUT_MIN_24)  return OUT_MIN;
+    106             1                       1600                 else                        return shf[OUT_W-1:0];
+    107                                                      end
+    108                                                  endfunction
+    109                                              
+    110                                                  // Next outputs
+    111                                                  logic signed [OUT_W-1:0] y_r_nxt, y_i_nxt;
+    112                                                  logic out_valid_nxt;
+    113                                              
+    114                                                  // Rotated diff rounded to Q8.4 (>> (IN_FRAC+TW_FRAC-OUT_FRAC) = 1)
+    115                                                  logic signed [OUT_W-1:0] diff_q84_r, diff_q84_i;
+    116                                              
+    117                                                  // Writeback mux data (registered when in_valid)
+    118                                                  logic signed [OUT_W-1:0]  wr_r, wr_i;
+    119                                              
+    120             1                       1621         always_comb begin
+    121                                                      // Defaults
+    122             1                       1621             y_r_nxt        = '0;
+    123             1                       1621             y_i_nxt        = '0;
+    124             1                       1621             out_valid_nxt  = 1'b0;
+    125                                              
+    126                                                      // Compute rotated diff (Q8.4)
+    127             1                       1621             diff_q84_r = round_shift24(pr_r, IN_FRAC + TW_FRAC - OUT_FRAC); // 1
+    128             1                       1621             diff_q84_i = round_shift24(pr_i, IN_FRAC + TW_FRAC - OUT_FRAC); // 1
+    129                                              
+    130                                                      // Select write data (only written when in_valid=1)
+    131                                                      if (phase == 1'b0) begin
+    132                                                          // Store raw input as Q7.5 in OUT_W container
+    133             1                        818                 wr_r = {{(OUT_W-IN_W){b_r[IN_W-1]}}, b_r};
+    134             1                        818                 wr_i = {{(OUT_W-IN_W){b_i[IN_W-1]}}, b_i};
+    135                                                      end else begin
+    136                                                          // Store rotated diff as Q8.4
+    137             1                        803                 wr_r = diff_q84_r;
+    138             1                        803                 wr_i = diff_q84_i;
+    139                                                      end
+    140                                              
+    141                                                      // Output selection
+    142                                                      if (step_en) begin
+    143                                                          if (phase == 1'b0) begin
+    144                                                              // Stream previous diffs (valid during normal and tail cycles)
+    145             1                        802                     y_r_nxt       = a_mem_r; // Q8.4
+    146             1                        802                     y_i_nxt       = a_mem_i;
+    147             1                        802                     out_valid_nxt = 1'b1;
+    148                                                          end else begin
+    149                                                              // Output sums only when we have a real input this cycle
+    150                                                              if (in_valid) begin
+    151             1                        800                         y_r_nxt       = quant_sum13_to_q84(sum_r); // Q8.4
+    152             1                        800                         y_i_nxt       = quant_sum13_to_q84(sum_i);
+    153             1                        800                         out_valid_nxt = 1'b1;
+    154                                                              end
+    155                                                          end
+    156                                                      end
+    157                                                  end
+    158                                              
+    159                                                  // Warmup gate: suppress first L outputs (no valid diffs yet)
+    160                                                  logic [$clog2(L):0] warmup;
+    161                                              
+    162                                                  // Sequential
+    163                                                  int i;
+    164             1                        817         always_ff @(posedge clk) begin
+    165                                                      if (rst) begin
+    166             1                          4                 addr        <= '0;
+    167             1                          4                 phase       <= 1'b0;
+    168             1                          4                 warmup      <= '0;
+    169             1                          4                 yr_out      <= '0;
+    170             1                          4                 yi_out      <= '0;
+    171             1                          4                 out_valid   <= 1'b0;
+    172             1                          4                 in_valid_d  <= 1'b0;
+    173             1                          4                 tail_active <= 1'b0;
+    174             1                          4                 tail_cnt    <= '0;
+    175             1                          4                 pend_diffs  <= '0;
+    176             1                          4                 for (i = 0; i < L; i++) begin
+    176             2                          4     
+    177             1                          4                     dly_r[i] <= '0;
+    178             1                          4                     dly_i[i] <= '0;
+    179                                                          end
+    180                                                      end else begin
+    181                                                          // Track in_valid edge
+    182             1                        813                 in_valid_d <= in_valid;
+    183                                              
+    184                                                          // Warmup counts only real inputs
+    185                                                          if (warmup < L) begin
+    186             1                          2                     if (in_valid) warmup <= warmup + 1'b1;
+    187                                                          end
+    188                                              
+    189                                                          // Pending diffs bookkeeping:
+    190                                                          // - When generating a diff (phase1 with input), one enters the buffer
+    191                                                          if (in_valid && phase == 1'b1) begin
+    192             1                        400                     if (pend_diffs != L[$clog2(L+1)-1:0]) pend_diffs <= pend_diffs + 1'b1;
+    193                                                          end
+    194                                                          // - When emitting a diff (phase0 and out_valid_nxt), one leaves the buffer
+    195                                                          if (phase == 1'b0 && out_valid_nxt && (pend_diffs != '0)) begin
+    196             1                        400                     pend_diffs <= pend_diffs - 1'b1;
+    197                                                          end
+    198                                              
+    199                                                          // Start tail when in_valid falls: drain exactly the pending diffs
+    200                                                          if (in_valid_d && !in_valid) begin
+    201             1                          6                     tail_active <= (pend_diffs != '0);
+    202             1                          6                     tail_cnt    <= pend_diffs;
+    203                                                          end else if (tail_active && step_en) begin
+    204                                                              // Decrement tail counter only when a diff is actually emitted
+    205                                                              if (phase == 1'b0 && out_valid_nxt) begin
+    206                                                                  if (tail_cnt == 1) begin
+    207             1                          6                             tail_active <= 1'b0;
+    208             1                          6                             tail_cnt    <= '0;
+    209                                                                  end else begin
+    210             1                    ***0***                             tail_cnt <= tail_cnt - 1'b1;
+    211                                                                  end
+    212                                                              end
+    213                                                          end
+    214                                              
+    215                                                          // Write current slot only on real input
+    216                                                          if (in_valid) begin
+    217             1                        800                     dly_r[addr] <= wr_r;
+    218             1                        800                     dly_i[addr] <= wr_i;
+    219                                                          end
+    220                                              
+    221                                                          // Advance address/phase on input or tail step
+    222                                                          if (step_en) begin
+    223                                                              if (addr == L-1) begin
+    224             1                        802                         addr  <= '0;
+    225             1                        802                         phase <= ~phase;
+    226                                                              end else begin
+    227             1                    ***0***                         addr  <= addr + 1'b1;
+    228                                                              end
+    229                                                          end
+    230                                              
+    231                                                          // Valid gating (initial warmup only counts real inputs)
+    232                                                          if (warmup < L) begin
+    233             1                          4                     out_valid <= 1'b0;
+    234                                                          end else begin
+    235             1                        809                     out_valid <= out_valid_nxt;
+    236                                                          end
+    237                                              
+    238                                                          // Register outputs when producing a valid item
+    239                                                          if (out_valid_nxt) begin
+    240             1                        802                     yr_out <= y_r_nxt;
+    241             1                        802                     yi_out <= y_i_nxt;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        674       609        65    90.35%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_fft8_sdf_top_all/dut/u_s3 --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                           addr[0]           0           0        0.00 
+                                              i[0]           0           1       50.00 
+                                           i[1-31]           0           0        0.00 
+
+Total Node Count     =        337 
+Toggled Node Count   =        304 
+Untoggled Node Count =         33 
+
+Toggle Coverage      =      90.35% (609 of 674 bins)
+
+=================================================================================
+=== Instance: /tb_fft8_sdf_top_all/dut
+=== Design Unit: work.fft8_sdf_top
+=================================================================================
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        254       254         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_fft8_sdf_top_all/dut --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =        127 
+Toggled Node Count   =        127 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (254 of 254 bins)
+
+=================================================================================
+=== Instance: /tb_fft8_sdf_top_all
+=== Design Unit: work.tb_fft8_sdf_top_all
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       1         0         1     0.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_fft8_sdf_top_all/assert__no_out_during_rst
+                     tb_fft_sdf_top_all.sv(99)          1          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        20        16         4    80.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_fft8_sdf_top_all
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File tb_fft_sdf_top_all.sv
+------------------------------------IF Branch------------------------------------
+    59                                      3231     Count coming in to IF
+    59              1                    ***0***           if (scaled >  2047) scaled =  2047;
+                                            3231     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    60                                      3231     Count coming in to IF
+    60              1                    ***0***           if (scaled < -2048) scaled = -2048;
+                                            3231     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    75                                      1595     Count coming in to IF
+    75              1                       1025           if (diff < 0) diff = -diff;
+                                             570     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    118                                      100     Count coming in to IF
+    118             1                          1           if (s == RESET_SEED) begin
+                                              99     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    171                                      831     Count coming in to IF
+    171             1                        800           if (out_valid) begin
+                                              31     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    172                                      800     Count coming in to IF
+    172             1                        100             if (out_count == 0) begin
+                                             700     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    181                                      800     Count coming in to IF
+    181             1                          9             if (!fxp_equal_tol(yr_out,
+    195             1                        791             end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    203                                      800     Count coming in to IF
+    203             1                        100             if (out_count == N) begin
+                                             700     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    215                                       99     Count coming in to IF
+    215             1                    ***0***           if (frame_latency[t] < min_lat) min_lat = frame_latency[t];
+                                              99     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    216                                       99     Count coming in to IF
+    216             1                    ***0***           if (frame_latency[t] > max_lat) max_lat = frame_latency[t];
+                                              99     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      11         7         4    63.63%
+
+================================Condition Details================================
+
+Condition Coverage for instance /tb_fft8_sdf_top_all --
+
+  File tb_fft_sdf_top_all.sv
+----------------Focused Condition View-------------------
+Line       59 Item    1  (scaled > 2047)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+       Input Term   Covered  Reason for no coverage   Hint
+      -----------  --------  -----------------------  --------------
+  (scaled > 2047)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (scaled > 2047)_0     -                             
+  Row   2:    ***0***  (scaled > 2047)_1     -                             
+
+----------------Focused Condition View-------------------
+Line       60 Item    1  (scaled < -2048)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+        Input Term   Covered  Reason for no coverage   Hint
+       -----------  --------  -----------------------  --------------
+  (scaled < -2048)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (scaled < -2048)_0    -                             
+  Row   2:    ***0***  (scaled < -2048)_1    -                             
+
+----------------Focused Condition View-------------------
+Line       75 Item    1  (diff < 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       118 Item    1  (s == 50)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       169 Item    1  (current_seed_chk < 100)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       172 Item    1  (out_count == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       181 Item    1  (~fxp_equal_tol(yr_out,real_to_fxp(exp_r_top[current_seed_chk][k],4),3) || ~fxp_equal_tol(yi_out,real_to_fxp(exp_i_top[current_seed_chk][k],4),3))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       203 Item    1  (out_count == 8)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       215 Item    1  (frame_latency[t] < min_lat)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+                    Input Term   Covered  Reason for no coverage   Hint
+                   -----------  --------  -----------------------  --------------
+  (frame_latency[t] < min_lat)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target                      Non-masking condition(s)      
+ ---------  ---------  --------------------            -------------------------     
+  Row   1:          1  (frame_latency[t] < min_lat)_0  -                             
+  Row   2:    ***0***  (frame_latency[t] < min_lat)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       216 Item    1  (frame_latency[t] > max_lat)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+                    Input Term   Covered  Reason for no coverage   Hint
+                   -----------  --------  -----------------------  --------------
+  (frame_latency[t] > max_lat)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target                      Non-masking condition(s)      
+ ---------  ---------  --------------------            -------------------------     
+  Row   1:          1  (frame_latency[t] > max_lat)_0  -                             
+  Row   2:    ***0***  (frame_latency[t] > max_lat)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      72        68         4    94.44%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_fft8_sdf_top_all --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File tb_fft_sdf_top_all.sv
+    4                                                module tb_fft8_sdf_top_all;
+    5                                                
+    6                                                  // ----------------------------------------
+    7                                                  // Parameters
+    8                                                  // ----------------------------------------
+    9                                                  localparam int N         = 8;
+    10                                                 localparam int S         = 100;
+    11                                                 localparam int IN_FRAC   = 6;   // Q6.6
+    12                                                 localparam int OUT_FRAC  = 4;   // Q8.4
+    13                                                 localparam int LSB_TOL   = 3;   // tolerance (LSBs at OUT_FRAC)
+    14                                                 localparam int PIPELINE_LAT = 5 + 3 + 2;
+    15                                               
+    16                                                 // Choose where to inject the mid-run reset (between seed RESET_SEED-1 and RESET_SEED)
+    17                                                 localparam int RESET_SEED = S/2;
+    18                                               
+    19                                                 // ----------------------------------------
+    20                                                 // Clock / reset
+    21                                                 // ----------------------------------------
+    22                                                 logic clk = 0, rst;
+    23              1                       1670       always #5 clk = ~clk; // 100 MHz
+    23              2                       1669     
+    24                                               
+    25                                                 // ----------------------------------------
+    26                                                 // DUT I/O
+    27                                                 // ----------------------------------------
+    28                                                 logic                   in_valid;
+    29                                                 logic signed [11:0]     xr_in, xi_in;
+    30                                                 logic                   out_valid;
+    31                                                 logic signed [11:0]     yr_out, yi_out;
+    32                                               
+    33                                                 // ----------------------------------------
+    34                                                 // DUT instantiation
+    35                                                 // ----------------------------------------
+    36                                                 fft8_sdf_top dut (
+    37                                                   .clk      (clk),
+    38                                                   .rst      (rst),
+    39                                                   .in_valid (in_valid),
+    40                                                   .xr_in    (xr_in),
+    41                                                   .xi_in    (xi_in),
+    42                                                   .out_valid(out_valid),
+    43                                                   .yr_out   (yr_out),
+    44                                                   .yi_out   (yi_out)
+    45                                                 );
+    46                                               
+    47                                                 // ----------------------------------------
+    48                                                 // MATLAB‑exported arrays (natural bin order)
+    49                                                 // ----------------------------------------
+    50                                                 `include "top_all_seeds.sv" // in_r_top, in_i_top, exp_r_top, exp_i_top
+    51                                               
+    52                                                 // ----------------------------------------
+    53                                                 // Helper functions
+    54                                                 // ----------------------------------------
+    55                                                 function automatic signed [11:0] real_to_fxp (input real val, input int frac_bits);
+    56                                                   int scaled;
+    57                                                   begin
+    58              1                       3231           scaled = $rtoi(val * (1 << frac_bits));
+    59              1                    ***0***           if (scaled >  2047) scaled =  2047;
+    60              1                    ***0***           if (scaled < -2048) scaled = -2048;
+    61              1                       3231           return scaled[11:0];
+    62                                                   end
+    63                                                 endfunction
+    64                                               
+    65                                                 function automatic real fxp_to_real (input signed [11:0] code, input int frac_bits);
+    66              1                       1618         return $itor($signed(code)) / real'(1 << frac_bits);
+    67                                                 endfunction
+    68                                               
+    69                                                 function automatic bit fxp_equal_tol (
+    70                                                   input signed [11:0] a, input signed [11:0] b, input int tol
+    71                                                 );
+    72                                                   int diff;
+    73                                                   begin
+    74              1                       1595           diff = a - b;
+    75              1                       1025           if (diff < 0) diff = -diff;
+    76              1                       1595           return (diff <= tol);
+    77                                                   end
+    78                                                 endfunction
+    79                                               
+    80                                                 // ----------------------------------------
+    81                                                 // Bin map (stream -> natural bin)
+    82                                                 // ----------------------------------------
+    83                                                 int bin_map [N] = '{0,4,2,6,1,5,3,7};
+    84                                               
+    85                                                 // ----------------------------------------
+    86                                                 // Cycle counter and per-seed timestamps
+    87                                                 // ----------------------------------------
+    88                                                 int cyc = 0;
+    89              1                        835       always @(posedge clk) cyc++;
+    89              2                        835     
+    90                                               
+    91                                                 int frame_start_cyc [S];
+    92                                                 int frame_latency   [S];
+    93                                               
+    94                                                 // Handshake from consumer: last fully-checked seed index
+    95                                                 int out_seed_done = -1;
+    96                                               
+    97                                                 // Optional sanity: no outputs during reset
+    98                                                 property no_out_during_rst; @(posedge clk) rst |-> !out_valid; endproperty
+    99                                                 assert property(no_out_during_rst)
+    100                                                  else $error("out_valid asserted while rst=1 at cycle %0d", cyc);
+    101                                              
+    102                                                // ----------------------------------------
+    103                                                // Producer: continuous streaming with a safe mid‑run reset
+    104                                                // ----------------------------------------
+    105                                                initial begin : producer
+    106                                                  int s, i;
+    107             1                          1         rst      = 1;
+    108             1                          1         in_valid = 0;
+    109             1                          1         xr_in    = '0;
+    110             1                          1         xi_in    = '0;
+    111             1                          4         repeat (4) @(posedge clk);
+    111             2                          4     
+    112             1                          1         rst = 0;
+    113             1                          1         @(posedge clk);
+    114                                              
+    115             1                          1         for (s = 0; s < S; s++) begin
+    115             2                        100     
+    116                                              
+    117                                                    // Inject a reset only when the PREVIOUS frame's outputs are fully drained
+    118                                                    if (s == RESET_SEED) begin
+    119                                                      // Wait until consumer finishes seed s-1 (all N outputs checked)
+    120             1                          1             wait (out_seed_done == (s-1));
+    121                                                      // Idle inputs, then pulse reset
+    122             1                          1             in_valid <= 0;
+    123             1                          1             xr_in    <= '0;
+    124             1                          1             xi_in    <= '0;
+    125             1                          1             @(posedge clk);
+    126             1                          1             $display("---- Asserting mid-run reset before seed %0d at cycle %0d ----", s, cyc);
+    127             1                          1             rst <= 1;
+    128             1                          2             repeat (2) @(posedge clk);
+    128             2                          2     
+    129             1                          1             rst <= 0;
+    130             1                          1             @(posedge clk);
+    131             1                          1             $display("---- Deasserted reset; resuming with seed %0d at cycle %0d ----", s, cyc);
+    132                                                    end
+    133                                              
+    134                                                    // Drive frame s (back-to-back streaming except around the reset window)
+    135             1                        100           in_valid <= 1;
+    136             1                        100           xr_in    <= real_to_fxp(in_r_top[s][0], IN_FRAC);
+    137             1                        100           xi_in    <= real_to_fxp(in_i_top[s][0], IN_FRAC);
+    138             1                        100           @(posedge clk);
+    139             1                        100           frame_start_cyc[s] = cyc;
+    140                                              
+    141             1                        100           for (i = 1; i < N; i++) begin
+    141             2                        700     
+    142             1                        700             in_valid <= 1;
+    143             1                        700             xr_in    <= real_to_fxp(in_r_top[s][i], IN_FRAC);
+    144             1                        700             xi_in    <= real_to_fxp(in_i_top[s][i], IN_FRAC);
+    145             1                        700             @(posedge clk);
+    146                                                    end
+    147             1                        100           in_valid <= 0; // end-of-frame
+    148                                                    // No extra idle — preserve original continuous streaming behavior
+    149                                                  end
+    150                                              
+    151             1                          1         in_valid <= 0;
+    152             1                          1         xr_in    <= '0;
+    153             1                          1         xi_in    <= '0;
+    154                                                end
+    155                                              
+    156                                                // ----------------------------------------
+    157                                                // Consumer
+    158                                                // ----------------------------------------
+    159                                                initial begin : consumer
+    160                                                  int current_seed_chk = 0;
+    161                                                  int out_count        = 0;
+    162                                                  int k;
+    163                                                  int min_lat, max_lat;
+    164                                                  int t;
+    165                                                  int lat;
+    166                                              
+    167             1                          1         @(negedge rst); // initial deassert
+    168                                              
+    169             1                        832         while (current_seed_chk < S) begin
+    170             1                        831           @(posedge clk);
+    171                                                    if (out_valid) begin
+    172                                                      if (out_count == 0) begin
+    173             1                        100               lat = cyc - frame_start_cyc[current_seed_chk];
+    174             1                        100               frame_latency[current_seed_chk] = lat;
+    175             1                        100               $display("==== Seed %0d ====", current_seed_chk);
+    176             1                        100               $display("Latency seed %0d = %0d cycles", current_seed_chk, lat);
+    177                                                      end
+    178                                              
+    179             1                        800             k = bin_map[out_count];
+    180                                              
+    181                                                      if (!fxp_equal_tol(yr_out,
+    182                                                                         real_to_fxp(exp_r_top[current_seed_chk][k], OUT_FRAC),
+    183                                                                         LSB_TOL) ||
+    184                                                          !fxp_equal_tol(yi_out,
+    185                                                                         real_to_fxp(exp_i_top[current_seed_chk][k], OUT_FRAC),
+    186                                                                         LSB_TOL)) begin
+    187             1                          9               $display("FAIL seed %0d bin %0d: got %0d + %0di [%.4f, %.4f], exp %0d + %0di [%.4f, %.4f]",
+    188                                                                 current_seed_chk, k,
+    189                                                                 yr_out, yi_out,
+    190                                                                 fxp_to_real(yr_out, OUT_FRAC), fxp_to_real(yi_out, OUT_FRAC),
+    191                                                                 real_to_fxp(exp_r_top[current_seed_chk][k], OUT_FRAC),
+    192                                                                 real_to_fxp(exp_i_top[current_seed_chk][k], OUT_FRAC),
+    193                                                                 fxp_to_real(real_to_fxp(exp_r_top[current_seed_chk][k], OUT_FRAC), OUT_FRAC),
+    194                                                                 fxp_to_real(real_to_fxp(exp_i_top[current_seed_chk][k], OUT_FRAC), OUT_FRAC));
+    195                                                      end else begin
+    196             1                        791               $display("PASS seed %0d bin %0d: %0d + %0di [%.4f, %.4f]",
+    197                                                                 current_seed_chk, k,
+    198                                                                 yr_out, yi_out,
+    199                                                                 fxp_to_real(yr_out, OUT_FRAC), fxp_to_real(yi_out, OUT_FRAC));
+    200                                                      end
+    201                                              
+    202             1                        800             out_count++;
+    203                                                      if (out_count == N) begin
+    204             1                        100               out_count = 0;
+    205                                                        // Tell the producer this frame is fully drained on the output side
+    206             1                        100               out_seed_done = current_seed_chk;
+    207             1                        100               current_seed_chk++;
+    208                                                      end
+    209                                                    end
+    210                                                  end
+    211                                              
+    212             1                          1         min_lat = frame_latency[0];
+    213             1                          1         max_lat = frame_latency[0];
+    214             1                          1         for (t = 1; t < S; t++) begin
+    214             2                         99     
+    215             1                    ***0***           if (frame_latency[t] < min_lat) min_lat = frame_latency[t];
+    216             1                    ***0***           if (frame_latency[t] > max_lat) max_lat = frame_latency[t];
+    217                                                  end
+    218             1                          1         $display("Latency expected (pipeline) ~ %0d cycles, observed min=%0d, max=%0d",
+    219                                                           PIPELINE_LAT, min_lat, max_lat);
+    220             1                          1         $display("==== All %0d seeds tested ====", S);
+    221             1                          1         $stop;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        232       162        70    69.82%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_fft8_sdf_top_all --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                            cyc[9]           0           1       50.00 
+                                        cyc[10-31]           0           0        0.00 
+                               out_seed_done[7-31]           1           0       50.00 
+
+Total Node Count     =        116 
+Toggled Node Count   =         68 
+Untoggled Node Count =         48 
+
+Toggle Coverage      =      69.82% (162 of 232 bins)
+
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_fft8_sdf_top_all/assert__no_out_during_rst
+                     tb_fft_sdf_top_all.sv(99)          1          1
+
+Total Coverage By Instance (filtered view): 71.14%
+

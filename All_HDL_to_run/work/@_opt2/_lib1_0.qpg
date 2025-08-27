@@ -1,0 +1,509 @@
+m255
+K4
+z2
+Z0 !s99 nomlopt
+R0
+R0
+!s11f vlog 2021.1 2021.01, Jan 19 2021
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z1 dE:/ADI/final
+T_opt
+!s110 1755694299
+V1?A`;RWA<K6e@=3VC79;J2
+04 17 4 work tb_fft_stage1_all fast 0
+=1-b86b23d6e7b4-68a5c4da-189-2c0
+Z2 !s124 OEM100
+Z3 o-quiet -auto_acc_if_foreign -work work +acc
+Z4 tCvgOpt 0
+n@_opt
+Z5 OL;O;2021.1;73
+R1
+T_opt1
+!s110 1755694591
+V^K3MJSUXT]Wj=QY_mDdSI1
+04 17 4 work tb_fft_stage2_all fast 0
+=1-b86b23d6e7b4-68a5c5fe-1d9-5848
+R2
+R3
+R4
+n@_opt1
+R5
+R1
+T_opt2
+!s110 1755695877
+ViAULKlOXI7dWf6OQc=R7f1
+04 17 4 work tb_fft_stage3_all fast 0
+=1-b86b23d6e7b4-68a5cb05-b5-5a20
+R2
+R3
+R4
+n@_opt2
+R5
+vfft8_sdf_top
+Z6 DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
+Z7 !s110 1755694291
+!i10b 1
+!s100 a22;i1eLG]Sg11]a`FzgR3
+ITYbHBCkPGICfbNX6?cn<l0
+S1
+Z8 dE:/ADI/Moustafa_Fathy/all_HDL_to_run
+w1755427939
+8E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_sdf_top.sv
+FE:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_sdf_top.sv
+!i122 23
+L0 3 73
+Z9 VDg1SIo80bB@j0V0VzS_@n1
+Z10 OL;L;2021.1;73
+r1
+!s85 0
+31
+Z11 !s108 1755694291.000000
+!s107 E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_sdf_top.sv|
+!s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_sdf_top.sv|
+!i113 0
+Z12 o-work work -sv -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R4
+Xfft_driver_sv_unit
+Z13 !s115 fft_if
+R6
+Z14 DXx4 work 7 fft_pkg 0 22 ZAP?Zi6YG]cdQ9CX`AUQk1
+Z15 !s110 1755694290
+V]W2FaA`[bnb5jd3>bg1:@2
+r1
+!s85 0
+!i10b 1
+!s100 QNT8V:6X=2JfEcRLe]GNF2
+I]W2FaA`[bnb5jd3>bg1:@2
+!i103 1
+S1
+R8
+Z16 w1755515235
+8E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_driver.sv
+FE:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_driver.sv
+Z17 Ffft_pkg.sv
+!i122 17
+Z18 L0 3 0
+R10
+31
+Z19 !s108 1755694290.000000
+!s107 fft_pkg.sv|E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_driver.sv|
+!s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_driver.sv|
+!i113 0
+R12
+R4
+Xfft_env_sv_unit
+R13
+R6
+R14
+R15
+VMmNFKC4MgA]6n;1Z6Io6b0
+r1
+!s85 0
+!i10b 1
+!s100 1JhFd0L0ej;E<nh7X<j1O3
+IMmNFKC4MgA]6n;1Z6Io6b0
+!i103 1
+S1
+R8
+w1755544917
+8E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_env.sv
+FE:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_env.sv
+R17
+Z20 Ffft_driver.sv
+Z21 Ffft_monitor.sv
+Z22 Ffft_scoreboard.sv
+Z23 Ftop_all_seeds.sv
+!i122 18
+R18
+R10
+31
+R19
+!s107 top_all_seeds.sv|fft_scoreboard.sv|fft_monitor.sv|fft_driver.sv|fft_pkg.sv|E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_env.sv|
+!s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_env.sv|
+!i113 0
+R12
+R4
+Yfft_if
+Z24 !s105 tb_fft8_sdf_top_all_class_sv_unit
+Z25 DXx4 work 33 tb_fft8_sdf_top_all_class_sv_unit 0 22 k<GE`0;6no7DZ5oz9S[LL2
+R6
+Z26 !s110 1755694293
+!i10b 1
+!s100 bPk7WJQ;3Z>N7z`2Vz@B?1
+In23a5PcbG>V<]UL70Xm9M1
+S1
+R8
+w1755506116
+8fft_if.sv
+Z27 Ffft_if.sv
+!i122 36
+Z28 L0 2 0
+R9
+R10
+r1
+!s85 0
+31
+Z29 !s108 1755694293.000000
+Z30 !s107 top_all_seeds.sv|fft_scoreboard.sv|fft_monitor.sv|fft_driver.sv|fft_env.sv|fft_pkg.sv|fft_if.sv|E:/ADI/Moustafa_Fathy/all_HDL_to_run/tb_fft8_sdf_top_all_class.sv|
+Z31 !s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|E:/ADI/Moustafa_Fathy/all_HDL_to_run/tb_fft8_sdf_top_all_class.sv|
+!i113 0
+R12
+R4
+Xfft_monitor_sv_unit
+R13
+R6
+R14
+R7
+VzlFM3:V<i2?;B:5CbLgea2
+r1
+!s85 0
+!i10b 1
+!s100 [=KZm?n]eBE4T3ST:2?GZ3
+IzlFM3:V<i2?;B:5CbLgea2
+!i103 1
+S1
+R8
+R16
+8E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_monitor.sv
+FE:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_monitor.sv
+R17
+!i122 20
+R18
+R10
+31
+R11
+!s107 fft_pkg.sv|E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_monitor.sv|
+!s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_monitor.sv|
+!i113 0
+R12
+R4
+Xfft_pkg
+R6
+Z32 !s110 1755694294
+VZAP?Zi6YG]cdQ9CX`AUQk1
+r1
+!s85 0
+!i10b 1
+!s100 IkQJT>aahUBYb;f^FCWgg2
+IZAP?Zi6YG]cdQ9CX`AUQk1
+S1
+R8
+R16
+8fft_pkg.sv
+R17
+!i122 36
+R28
+R10
+31
+R29
+R30
+R31
+!i113 0
+R12
+R4
+Xfft_scoreboard_sv_unit
+R13
+R6
+R14
+R7
+VGK1HB1h^4Y=l[cPT6<CS;2
+r1
+!s85 0
+!i10b 1
+!s100 lKENWD8T1DF;T@mNWRXC<3
+IGK1HB1h^4Y=l[cPT6<CS;2
+!i103 1
+S1
+R8
+w1755543774
+8E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_scoreboard.sv
+FE:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_scoreboard.sv
+R17
+!i122 22
+R18
+R10
+31
+R11
+!s107 fft_pkg.sv|E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_scoreboard.sv|
+!s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_scoreboard.sv|
+!i113 0
+R12
+R4
+vfft_stage1_sdf
+R6
+Z33 !s110 1755694297
+!i10b 1
+!s100 cbd28c5?`l7A>]cGC[SWS3
+I=<=U2JLH273;H;kWUc6O_3
+S1
+R8
+w1755528297
+8fft_stage1_sdf.sv
+Ffft_stage1_sdf.sv
+!i122 37
+L0 6 195
+R9
+R10
+r1
+!s85 0
+31
+Z34 !s108 1755694297.000000
+Z35 !s107 tb_fft_stage1_all.sv|stage1_all_seeds.sv|fft_stage1_sdf.sv|
+Z36 !s90 -reportprogress|300|-sv|+acc|+cover|-covercells|fft_stage1_sdf.sv|stage1_all_seeds.sv|tb_fft_stage1_all.sv|
+!i113 0
+Z37 !s102 +cover -covercells
+Z38 o-sv +acc +cover -covercells -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R4
+vfft_stage2_sdf
+R6
+Z39 !s110 1755694572
+!i10b 1
+!s100 9Y5<kgoV?KIdg16f7ChnK3
+IRoi:9Gdh^M2b06=mRU3nP1
+S1
+R8
+w1755417712
+8fft_stage2_sdf.sv
+Ffft_stage2_sdf.sv
+!i122 38
+L0 8 224
+R9
+R10
+r1
+!s85 0
+31
+Z40 !s108 1755694572.000000
+Z41 !s107 tb_fft_stage2_all.sv|stage2_all_seeds.sv|fft_stage2_sdf.sv|
+Z42 !s90 -reportprogress|300|-sv|+acc|+cover|-covercells|fft_stage2_sdf.sv|stage2_all_seeds.sv|tb_fft_stage2_all.sv|
+!i113 0
+R37
+R38
+R4
+vfft_stage3_sdf
+R6
+Z43 !s110 1755695861
+!i10b 1
+!s100 NR;FG]WA7Y?gzEZhcEHGe0
+I;B:9Uj2B;_=FiZd8V87Y71
+S1
+R8
+w1755418392
+8fft_stage3_sdf.sv
+Ffft_stage3_sdf.sv
+!i122 39
+L0 8 238
+R9
+R10
+r1
+!s85 0
+31
+Z44 !s108 1755695861.000000
+Z45 !s107 tb_fft_stage3_all.sv|stage3_all_seeds.sv|fft_stage3_sdf.sv|
+Z46 !s90 -reportprogress|300|-sv|+acc|+cover|-covercells|fft_stage3_sdf.sv|stage3_all_seeds.sv|tb_fft_stage3_all.sv|
+!i113 0
+R37
+R38
+R4
+Xfft_types_sv_unit
+R6
+!s110 1755694292
+V2YDPKM_:3<f@QVeeQ?nfn2
+r1
+!s85 0
+!i10b 1
+!s100 HNe0?NYS96c4J]9C6D9?42
+I2YDPKM_:3<f@QVeeQ?nfn2
+!i103 1
+S1
+R8
+w1755461205
+8E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_types.sv
+FE:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_types.sv
+!i122 27
+L0 4 0
+R10
+31
+!s108 1755694292.000000
+!s107 E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_types.sv|
+!s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|E:/ADI/Moustafa_Fathy/all_HDL_to_run/fft_types.sv|
+!i113 0
+R12
+R4
+Xstage1_all_seeds_sv_unit
+R6
+R33
+V[^ioDfU33_K861`7nESlB0
+r1
+!s85 0
+!i10b 1
+!s100 PRhFOWk6mED0_lY3Nemb_2
+I[^ioDfU33_K861`7nESlB0
+!i103 1
+S1
+R8
+w1755188264
+8stage1_all_seeds.sv
+Z47 Fstage1_all_seeds.sv
+!i122 37
+R28
+R10
+31
+R34
+R35
+R36
+!i113 0
+R37
+R38
+R4
+Xstage2_all_seeds_sv_unit
+R6
+R39
+V:b_lZnMzFKhf:dfPZ@Q^91
+r1
+!s85 0
+!i10b 1
+!s100 9P5ibY49?=>dH1F_5cISF1
+I:b_lZnMzFKhf:dfPZ@Q^91
+!i103 1
+S1
+R8
+w1755195110
+8stage2_all_seeds.sv
+Z48 Fstage2_all_seeds.sv
+!i122 38
+R28
+R10
+31
+R40
+R41
+R42
+!i113 0
+R37
+R38
+R4
+Xstage3_all_seeds_sv_unit
+R6
+R43
+V[BUG_E<9oo4_eBNmc4P5F2
+r1
+!s85 0
+!i10b 1
+!s100 ?X0_ii1Wl8zX;RG@obdd90
+I[BUG_E<9oo4_eBNmc4P5F2
+!i103 1
+S1
+R8
+w1755291230
+8stage3_all_seeds.sv
+Z49 Fstage3_all_seeds.sv
+!i122 39
+R28
+R10
+31
+R44
+R45
+R46
+!i113 0
+R37
+R38
+R4
+vtb_fft8_sdf_top_all
+R6
+R26
+!i10b 1
+!s100 :[^Dbo<DYOPBlV=CiXLfb3
+Ibo`<Z>:Nak2@21o:EH3]C3
+S1
+R8
+w1755457482
+8E:/ADI/Moustafa_Fathy/all_HDL_to_run/tb_fft_sdf_top_all.sv
+FE:/ADI/Moustafa_Fathy/all_HDL_to_run/tb_fft_sdf_top_all.sv
+R23
+!i122 32
+L0 4 633
+R9
+R10
+r1
+!s85 0
+31
+R29
+!s107 top_all_seeds.sv|E:/ADI/Moustafa_Fathy/all_HDL_to_run/tb_fft_sdf_top_all.sv|
+!s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|E:/ADI/Moustafa_Fathy/all_HDL_to_run/tb_fft_sdf_top_all.sv|
+!i113 0
+R12
+R4
+vtb_fft8_sdf_top_all_class
+R6
+R14
+R25
+R32
+R9
+r1
+!s85 0
+!i10b 1
+!s100 ?QcDnTEc2>az8kJi3fP9?2
+IflKFb8>JD2CNN:^PRfkam0
+R24
+S1
+R8
+Z50 w1755546763
+Z51 8E:/ADI/Moustafa_Fathy/all_HDL_to_run/tb_fft8_sdf_top_all_class.sv
+Z52 FE:/ADI/Moustafa_Fathy/all_HDL_to_run/tb_fft8_sdf_top_all_class.sv
+!i122 36
+L0 6 39
+R10
+31
+R29
+R30
+R31
+!i113 0
+R12
+R4
+Xtb_fft8_sdf_top_all_class_sv_unit
+R13
+R6
+R14
+R32
+Vk<GE`0;6no7DZ5oz9S[LL2
+r1
+!s85 0
+!i10b 1
+!s100 j4^k17E0FJ<YEo@:RDL6n1
+Ik<GE`0;6no7DZ5oz9S[LL2
+!i103 1
+S1
+R8
+R50
+R51
+R52
+R27
+R17
+Ffft_env.sv
+R20
+R21
+R22
+R23
+!i122 36
+R18
+R10
+31
+R29
+R30
+R31
+!i113 0
+R12
+R4
+vtb_fft_stage1_all
+R6
+R33
+!i10b 1
+!s100 GYIDo[0J05g7PX^?F^5?m1
+Icmei4=ENgLRTDcJ>LQl<W0
+S1
+R8
+w175

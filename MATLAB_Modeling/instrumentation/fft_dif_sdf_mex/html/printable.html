@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /></head>
+<h1>Instrumentation Results for fft_dif_sdf_mex</h1>
+<h2>Summary</h2>
+<p>To re-create this report:</p>
+<pre>  showInstrumentationResults fft_dif_sdf_mex</pre>
+
+<p>MEX-function name:</p>
+<pre>fft_dif_sdf_mex</pre>
+<p>Timestamp:</p>
+<pre>Wed Aug 20 12:49:01 2025</pre>
+<p>To open this report from the MATLAB command line:</p>
+<pre> web('-browser','C:\Users\c2du\OneDrive\Documents\MATLAB\ADI\instrumentation\fft_dif_sdf_mex\html\printable.html')</pre>
+
+
+<h2>Function fft_dif_sdf </h2>
+
+<pre>
+function [Y, stage1_out, stage2_out , stage3_out ] = fft_dif_sdf(x, T) %#codegen
+% FFT_DIF_SDF  Radix-2 DIF SDF model (N = 8)
+% Returns bit-reversed output (so testbench can compare directly).
+% All intermediate vectors are explicit for instrumentation.
+
+N = 8;
+assert(numel(x)==N, 'Input x must be length 8.');
+
+% Twiddles (cast to types)
+W1 = cast(exp(-1j*2*pi*(0:(N/2-1))/N).', 'like', T.W1); % 4x1
+W2 = cast(exp(-1j*2*pi*(0:(N/4-1))/(N/2)).', 'like', T.W2); % 2x1
+W3 = cast(exp(-1j*2*pi*(0:(N/8-1))/(N/4)).', 'like', T.W3); % 1x1 (==1)
+
+%% Stage 1  (4 butterflies)
+stage1_in = cast(x, 'like', T.stage1_in);
+
+add1_vec = cast(stage1_in(1:4) + stage1_in(5:8), 'like', T.add1_vec);   % 4x1
+sub1_vec = cast(stage1_in(1:4) - stage1_in(5:8), 'like', T.sub1_vec);   % 4x1
+mul1_vec = cast(sub1_vec .* W1, 'like', T.mul1_vec);                   % 4x1
+
+stage1_out = cast([add1_vec; mul1_vec], 'like', T.stage1_out);        % 8x1
+
+%% Stage 2  (4 butterflies arranged as 2 groups of size 4)
+stage2_in = cast(stage1_out, 'like', T.stage2_in);
+
+add2_vec = cast(zeros(4,1)+1i*zeros(4,1), 'like', T.add2_vec);
+sub2_vec = cast(zeros(4,1)+1i*zeros(4,1), 'like', T.sub2_vec);
+mul2_vec = cast(zeros(4,1)+1i*zeros(4,1), 'like', T.mul2_vec);
+
+pos = 1;
+for groupStart = 1:4:8         % groups: indices 1..4 and 5..8
+    halfSize = 2;              % within a group of 4
+    for j = 0:(halfSize-1)
+        idxA = groupStart + j;  
+        idxB = idxA + halfSize; 
+        a = stage2_in(idxA);
+        b = stage2_in(idxB);
+        add2_vec(pos) = cast(a + b, 'like', T.add2_vec);
+        sub2_vec(pos) = cast(a - b, 'like', T.sub2_vec);
+        % twiddle index within group: j -> use W2(j+1)
+        mul2_vec(pos) = cast(sub2_vec(pos) .* W2(j+1), 'like', T.mul2_vec);
+        pos = pos + 1;
+    end
+end
+
+stage2_out = cast([add2_vec; mul2_vec], 'like', T.stage2_out); % 8x1
+
+%% Stage 3  (4 butterflies arranged as 4 groups of size 2)
+stage3_in = cast(stage2_out, 'like', T.stage3_in);
+
+add3_vec = cast(zeros(4,1)+1i*zeros(4,1), 'like', T.add3_vec);
+sub3_vec = cast(zeros(4,1)+1i*zeros(4,1), 'like', T.sub3_vec);
+mul3_vec = cast(zeros(4,1)+1i*zeros(4,1), 'like', T.mul3_vec);
+
+pos = 1;
+for groupStart = 1:2:7        % groups start indices: 1,3,5,7 (size 2)
+    idxA = groupStart;
+    idxB = idxA + 1;
+    a = stage3_in(idxA);
+    b = stage3_in(idxB);
+    add3_vec(pos) = cast(a + b, 'like', T.add3_vec);
+    sub3_vec(pos) = cast(a - b, 'like', T.sub3_vec);
+    % W3 has length 1 for N=8 and groupSize=2; use W3(1)
+    mul3_vec(pos) = cast(sub3_vec(pos) .* W3(1), 'like', T.mul3_vec);
+    pos = pos + 1;
+end
+
+stage3_out = cast([add3_vec; mul3_vec], 'like', T.stage3_out); % 8x1
+
+% Return bit-reversed order (DIF algorithm output normally requires this)
+br_idx = bitrevorder(1:N);
+Y = cast(stage3_out(br_idx), 'like', T.Y);
+
+end
+</pre>
+<table style="border-collapse: collapse; border: solid;" border="1">
+<caption><b>Logged Variables for fft_dif_sdf</b></caption>
+<tr><th>Variable</th><th>Type</th><th>Size</th><th>Class</th><th>Complex</th><th>Signedness</th><th>WL</th><th>FL</th><th>Percent of<br>Current Range</th><th>Always<br>Whole Number</th><th>SimMin</th><th>SimMax</th></tr>
+<tr><td><code>N</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>No</code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code><b>Yes</b></code></td><td><code>8</code></td><td><code>8</code></td></tr>
+<tr><td><code>W1</code></td><td><code>Local</code></td><td><code>4&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>10</code></td><td><code>51</code></td><td><code>No</code></td><td><code>-1</code></td><td><code>1</code></td></tr>
+<tr><td><code>W2</code></td><td><code>Local</code></td><td><code>2&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>10</code></td><td><code>51</code></td><td><code><b>Yes</b></code></td><td><code>-1</code></td><td><code>1</code></td></tr>
+<tr><td><code>W3</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>0</code></td><td><code>< 1</code></td><td><code><b>Yes</b></code></td><td><code>0</code></td><td><code>1</code></td></tr>
+<tr><td><code>Y</code></td><td><code>Output</code></td><td><code>8&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>4</code></td><td><code>75</code></td><td><code>No</code></td><td><code>-95.75</code></td><td><code>85.875</code></td></tr>
+<tr><td><code>a</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>98</code></td><td><code>No</code></td><td><code>-52.09375</code></td><td><code>62.34375</code></td></tr>
+<tr><td><code>add1_vec</code></td><td><code>Local</code></td><td><code>4&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>69</code></td><td><code>No</code></td><td><code>-40.90625</code></td><td><code>44.09375</code></td></tr>
+<tr><td><code>add2_vec</code></td><td><code>Local</code></td><td><code>4&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>98</code></td><td><code>No</code></td><td><code>-60.34375</code></td><td><code>62.34375</code></td></tr>
+<tr><td><code>add3_vec</code></td><td><code>Local</code></td><td><code>4&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>4</code></td><td><code>75</code></td><td><code>No</code></td><td><code>-95.75</code></td><td><code>78.875</code></td></tr>
+<tr><td><code>b</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>95</code></td><td><code>No</code></td><td><code>-60.34375</code></td><td><code>55.75</code></td></tr>
+<tr><td><code>br_idx</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;8</code></td><td><code>double</code></td><td><code>No</code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code><b>Yes</b></code></td><td><code>1</code></td><td><code>8</code></td></tr>
+<tr><td><code>groupStart</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>No</code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code><b>Yes</b></code></td><td><code>1</code></td><td><code>7</code></td></tr>
+<tr><td><code>halfSize</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>No</code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code><b>Yes</b></code></td><td><code>2</code></td><td><code>2</code></td></tr>
+<tr><td><code>idxA</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>No</code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code><b>Yes</b></code></td><td><code>1</code></td><td><code>7</code></td></tr>
+<tr><td><code>idxB</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>No</code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code><b>Yes</b></code></td><td><code>2</code></td><td><code>8</code></td></tr>
+<tr><td><code>j</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>No</code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code><b>Yes</b></code></td><td><code>0</code></td><td><code>1</code></td></tr>
+<tr><td><code>mul1_vec</code></td><td><code>Local</code></td><td><code>4&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>76</code></td><td><code>No</code></td><td><code>-48.09375</code></td><td><code>47.96875</code></td></tr>
+<tr><td><code>mul2_vec</code></td><td><code>Local</code></td><td><code>4&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>88</code></td><td><code>No</code></td><td><code>-49</code></td><td><code>56.21875</code></td></tr>
+<tr><td><code>mul3_vec</code></td><td><code>Local</code></td><td><code>4&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>4</code></td><td><code>68</code></td><td><code>No</code></td><td><code>-84</code></td><td><code>85.875</code></td></tr>
+<tr><td><code>pos</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>No</code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code></code></td><td><code><b>Yes</b></code></td><td><code>1</code></td><td><code>5</code></td></tr>
+<tr><td><code>stage1_in</code></td><td><code>Local</code></td><td><code>8&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>6</code></td><td><code>98</code></td><td><code>No</code></td><td><code>-30.765625</code></td><td><code>31.125</code></td></tr>
+<tr><td><code>stage1_out</code></td><td><code>Output</code></td><td><code>8&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>76</code></td><td><code>No</code></td><td><code>-48.09375</code></td><td><code>47.96875</code></td></tr>
+<tr><td><code>stage2_in</code></td><td><code>Local</code></td><td><code>8&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>76</code></td><td><code>No</code></td><td><code>-48.09375</code></td><td><code>47.96875</code></td></tr>
+<tr><td><code>stage2_out</code></td><td><code>Output</code></td><td><code>8&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>98</code></td><td><code>No</code></td><td><code>-60.34375</code></td><td><code>62.34375</code></td></tr>
+<tr><td><code>stage3_in</code></td><td><code>Local</code></td><td><code>8&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>98</code></td><td><code>No</code></td><td><code>-60.34375</code></td><td><code>62.34375</code></td></tr>
+<tr><td><code>stage3_out</code></td><td><code>Output</code></td><td><code>8&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>4</code></td><td><code>75</code></td><td><code>No</code></td><td><code>-95.75</code></td><td><code>85.875</code></td></tr>
+<tr><td><code>sub1_vec</code></td><td><code>Local</code></td><td><code>4&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>75</code></td><td><code>No</code></td><td><code>-41.3125</code></td><td><code>47.96875</code></td></tr>
+<tr><td><code>sub2_vec</code></td><td><code>Local</code></td><td><code>4&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>5</code></td><td><code>88</code></td><td><code>No</code></td><td><code>-49</code></td><td><code>56.21875</code></td></tr>
+<tr><td><code>sub3_vec</code></td><td><code>Local</code></td><td><code>4&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>4</code></td><td><code>68</code></td><td><code>No</code></td><td><code>-84</code></td><td><code>85.875</code></td></tr>
+<tr><td><code>x</code></td><td><code>Input</code></td><td><code>8&nbsp;x&nbsp;1</code></td><td><code>embedded.fi</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>12</code></td><td><code>6</code></td><td><code>98</code></td><td><code>No</code></td><td><code>-30.765625</code></td><td><code>31.125</code></td></tr>
+</table>
+</html>
